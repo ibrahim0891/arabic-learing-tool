@@ -1,6 +1,6 @@
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import db from './db';
-import { Word, WordSet, DashboardStats, StudySessionLog, DraftWord, DailySentence, ConversationSession, ChatMessage, RootFamilyWord } from './types';
+import { Word, WordSet, DashboardStats, StudySessionLog, DraftWord, DailySentence, ConversationSession, ChatMessage, RootFamilyWord, MelodicTrack } from './types';
 import { checkWordDuplicate, WordIdentifier } from './duplicate-checker';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://xqzkgespanhdzbudaeoz.supabase.co';
@@ -1600,5 +1600,101 @@ export const dataStore = {
     } catch (_) {}
 
     return [];
+  },
+
+  // Save a melodic phrase track to Supabase (if provisioned) & SQLite
+  async saveMelodicTrack(track: MelodicTrack): Promise<MelodicTrack> {
+    try {
+      const payload = {
+        id: track.id,
+        title_en: track.titleEn,
+        title_ar: track.titleAr,
+        theme: track.theme,
+        register: track.register,
+        difficulty: track.difficulty,
+        situation_summary: track.situationSummary,
+        phrases: JSON.stringify(track.phrases),
+        created_at: track.createdAt,
+      };
+      await supabase.from('melodic_tracks').upsert([payload]);
+    } catch (_) {}
+
+    try {
+      db.prepare(`
+        INSERT OR REPLACE INTO melodic_tracks (
+          id, titleEn, titleAr, theme, register, difficulty, situationSummary, phrases, createdAt
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(
+        track.id,
+        track.titleEn,
+        track.titleAr,
+        track.theme,
+        track.register,
+        track.difficulty,
+        track.situationSummary,
+        JSON.stringify(track.phrases),
+        track.createdAt
+      );
+    } catch (_) {}
+
+    return track;
+  },
+
+  // Get all melodic phrase tracks
+  async getMelodicTracks(): Promise<MelodicTrack[]> {
+    try {
+      const { data, error } = await supabase
+        .from('melodic_tracks')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (!error && Array.isArray(data) && data.length > 0) {
+        return data.map((row: any) => ({
+          id: row.id,
+          titleEn: row.title_en || row.titleEn,
+          titleAr: row.title_ar || row.titleAr,
+          theme: row.theme,
+          register: row.register === 'msa' ? 'msa' : 'white_dialect',
+          difficulty: row.difficulty || 'beginner',
+          situationSummary: row.situation_summary || row.situationSummary || '',
+          phrases: typeof row.phrases === 'string'
+            ? (() => { try { return JSON.parse(row.phrases); } catch (_) { return []; } })()
+            : (row.phrases || []),
+          createdAt: row.created_at || row.createdAt || new Date().toISOString(),
+        }));
+      }
+    } catch (_) {}
+
+    try {
+      const rows = db.prepare('SELECT * FROM melodic_tracks ORDER BY createdAt DESC').all() as any[];
+      if (Array.isArray(rows) && rows.length > 0) {
+        return rows.map((row: any) => ({
+          id: row.id,
+          titleEn: row.titleEn,
+          titleAr: row.titleAr,
+          theme: row.theme,
+          register: row.register === 'msa' ? 'msa' : 'white_dialect',
+          difficulty: row.difficulty || 'beginner',
+          situationSummary: row.situationSummary || '',
+          phrases: typeof row.phrases === 'string'
+            ? (() => { try { return JSON.parse(row.phrases); } catch (_) { return []; } })()
+            : (row.phrases || []),
+          createdAt: row.createdAt || new Date().toISOString(),
+        }));
+      }
+    } catch (_) {}
+
+    return [];
+  },
+
+  // Delete melodic track by ID
+  async deleteMelodicTrack(id: string): Promise<boolean> {
+    try {
+      await supabase.from('melodic_tracks').delete().eq('id', id);
+    } catch (_) {}
+    try {
+      db.prepare('DELETE FROM melodic_tracks WHERE id = ?').run(id);
+    } catch (_) {}
+    return true;
   }
 };

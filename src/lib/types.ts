@@ -192,3 +192,41 @@ export interface DashboardStats {
   recentSessions: StudySessionLog[];
   accuracyRate: number;
 }
+
+export type ArabicRegister = 'white_dialect' | 'msa';
+
+export interface WordTiming {
+  index: number;
+  word: string;
+  startMs: number;
+  endMs: number;
+}
+
+export interface MelodicContextClue {
+  arabic: string;
+  type: 'root' | 'synonym' | 'expression' | 'nuance';
+  hint: string;
+}
+
+export interface MelodicPhrase {
+  id: string;
+  arabic: string;
+  transliteration: string;
+  english: string;
+  situation: string;
+  tone: string;
+  wovenWords?: string[];
+  contextClues: MelodicContextClue[];
+}
+
+export interface MelodicTrack {
+  id: string;
+  titleEn: string;
+  titleAr: string;
+  theme: string;
+  register: ArabicRegister;
+  difficulty: 'beginner' | 'intermediate' | 'advanced';
+  situationSummary: string;
+  phrases: MelodicPhrase[];
+  createdAt: string;
+}

@@ -165,6 +165,18 @@ function getDatabaseInstance() {
         messages TEXT NOT NULL,
         createdAt TEXT NOT NULL
       );
+
+      CREATE TABLE IF NOT EXISTS melodic_tracks (
+        id TEXT PRIMARY KEY,
+        titleEn TEXT NOT NULL,
+        titleAr TEXT NOT NULL,
+        theme TEXT NOT NULL,
+        register TEXT NOT NULL,
+        difficulty TEXT NOT NULL,
+        situationSummary TEXT NOT NULL,
+        phrases TEXT NOT NULL,
+        createdAt TEXT NOT NULL
+      );
     `);
 
     // Safe migration for existing SQLite files

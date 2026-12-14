@@ -8,6 +8,7 @@ import {
   BookOpen,
   Layers,
   MessageSquare,
+  Music,
   ClipboardCheck,
   Library,
   Settings,
@@ -55,6 +56,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const isGenerate = pathname.startsWith('/generate');
   const isFlashcards = pathname.startsWith('/flashcards');
   const isConversations = pathname.startsWith('/conversations');
+  const isMelodies = pathname.startsWith('/melodies');
   const isQuiz = pathname.startsWith('/quiz') || pathname.startsWith('/test');
   const isLibrary = pathname.startsWith('/library');
   const isSettings = pathname.startsWith('/settings');
@@ -142,6 +144,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
             icon={<MessageSquare className="w-[18px] h-[18px]" />}
             label="Dialogues"
             isActive={isConversations}
+            onClick={onCloseMobile}
+          />
+          <SidebarNavItem
+            href="/melodies"
+            icon={<Music className="w-[18px] h-[18px]" />}
+            label="Melodies"
+            isActive={isMelodies}
             onClick={onCloseMobile}
           />
           <SidebarNavItem

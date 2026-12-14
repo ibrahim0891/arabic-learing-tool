@@ -81,14 +81,15 @@ export const DailyArabicSection: React.FC = () => {
           size="2xl"
           color="primary"
           weight="normal"
-          className="block w-full text-right leading-[170%] text-[26px] sm:text-[28px]"
+          align="center"
+          className="block w-full text-center leading-[170%] text-[26px] sm:text-[28px]"
         >
           {sentence.arabic}
         </ArabicText>
       </div>
 
       {/* Transliteration & English Translation */}
-      <div className="flex flex-col gap-1 border-t border-[var(--border-subtle)] pt-3">
+      <div className="flex flex-col items-center gap-1 border-t border-[var(--border-subtle)] pt-3 text-center">
         {sentence.transliteration && (
           <p className="text-[12px] leading-[18px] text-[var(--ink-secondary)] font-mono">
             {sentence.transliteration}

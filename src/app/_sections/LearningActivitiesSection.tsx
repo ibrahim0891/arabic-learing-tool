@@ -7,6 +7,7 @@ import {
   Layers,
   ClipboardCheck,
   MessageSquare,
+  Music,
   ArrowRight
 } from 'lucide-react';
 import { Panel } from '@/components/ui/Panel';
@@ -122,6 +123,15 @@ export const LearningActivitiesSection: React.FC<LearningActivitiesSectionProps>
             description="Read authentic conversational chats, hover for audio, and tap bubbles to reveal translations."
             actionText="Practice Spoken Dialogues"
             icon={<MessageSquare className="w-[18px] h-[18px]" />}
+          />
+
+          <ActivityCard
+            href="/melodies"
+            stepTag="Step 5 • Listen & Flow"
+            title="Melodic Phrases"
+            description="Absorb Arabic phrases through karaoke-synced audio, rhythm loops, and context clues before translation."
+            actionText="Open Melodies Studio"
+            icon={<Music className="w-[18px] h-[18px]" />}
           />
         </div>
       </div>

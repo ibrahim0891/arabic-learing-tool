@@ -101,6 +101,9 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     if (pathname.startsWith('/conversations')) {
       return [{ label: 'Workspace', href: '/' }, { label: 'Dialogues' }];
     }
+    if (pathname.startsWith('/melodies')) {
+      return [{ label: 'Workspace', href: '/' }, { label: 'Melodies' }];
+    }
     if (pathname.startsWith('/quiz') || pathname.startsWith('/test')) {
       return [{ label: 'Workspace', href: '/' }, { label: 'Quiz' }];
     }
